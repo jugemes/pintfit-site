@@ -81,6 +81,13 @@ h2 { margin: 0 0 8px; font-size: clamp(23px, 5.4vw, 32px); line-height: 1.4; fon
 .qr-box p { margin: 0; font-size: 14px; color: var(--muted); }
 .end { text-align: center; padding: 50px 0 10px; }
 
+.news { display: grid; gap: 12px; }
+.news-item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.news-item time { color: var(--amber-deep); font-size: 13px; font-weight: 700; }
+.news-item h3 { margin: 2px 0 6px; font-size: 17px; }
+.news-item ul { margin: 0; padding-left: 1.2em; color: #4a3626; font-size: 14px; }
+.news-item li { margin: 2px 0; }
+[hidden] { display: none !important; }
 .safe { margin-top: 26px; padding: 16px 18px; border-radius: 14px; background: #efe5d3; font-size: 14px; color: #4a3626; }
 footer { margin-top: 56px; padding: 26px 0 calc(30px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; }
 footer p { margin: 4px 0; }
@@ -172,6 +179,11 @@ footer p { margin: 4px 0; }
     <div class="safe">記録は本人しか見られません（みんなの今日に出るのは、人数や平均だけです）</div>
   </section>
 
+  <section id="news" hidden>
+    <h2>最近の更新</h2>
+    <div class="news" id="newsList"></div>
+  </section>
+
   <section id="start">
     <h2>はじめかた</h2>
     <p class="sub">アプリストアからのダウンロードはいりません</p>
@@ -196,5 +208,20 @@ footer p { margin: 4px 0; }
   </div>
 </footer>
 
+<script>
+// アプリのお知らせ（新しい順）を3件出す
+fetch('https://jugemes.github.io/pintfit/news.json', { cache: 'no-cache' })
+  .then((r) => (r.ok ? r.json() : []))
+  .then((list) => {
+    if (!Array.isArray(list) || !list.length) return;
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    document.getElementById('newsList').innerHTML = list.slice(0, 3).map((n) => {
+      const [y, m, d] = n.date.split('-').map(Number);
+      return `<article class="news-item"><time>${y}/${m}/${d}</time><h3>${esc(n.title)}</h3><ul>${(n.body || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul></article>`;
+    }).join('');
+    document.getElementById('news').hidden = false;
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
