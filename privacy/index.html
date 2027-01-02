@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') location.replace('https://' + location.host + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プライバシーポリシー｜Pintfit</title>
+<meta name="theme-color" content="#2a1b11">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<style>
+:root {
+  --paper: #f5eee2; --card: #fffcf7; --ink: #2a1b11; --muted: #85705d; --line: #e2d4bb;
+  --amber: #e39b2d; --amber-deep: #b86b12; --amber-soft: #f7d98f; --foam: #fff6e0;
+  --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+/* 上：アプリの見出しと同じ、こげ茶に泡のふち */
+.top { background: var(--ink); color: var(--foam); position: relative; padding: calc(18px + env(safe-area-inset-top, 0px)) 0 64px; }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -15px; height: 16px;
+  background: radial-gradient(circle at 10px 0, var(--ink) 10px, transparent 10.5px) 0 0 / 20px 16px repeat-x; }
+.bar { display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: .02em; text-decoration: none; }
+.logo img { width: 34px; height: 34px; border-radius: 8px; }
+.bar a.open-s { font-size: 14px; font-weight: 700; color: var(--amber-soft); text-decoration: none; }
+.hero { display: grid; gap: 28px; align-items: center; margin-top: 34px; }
+.kicker { margin: 0 0 14px; color: var(--foam); font-size: 19px; font-weight: 700; letter-spacing: .08em; }
+h1 { margin: 0 0 4px; font-size: clamp(46px, 12vw, 76px); color: var(--amber); line-height: 1.3; font-weight: 800; letter-spacing: .01em; }
+h1 em { font-style: normal; color: var(--amber); }
+.lead { margin: 0 0 24px; color: #eadcc6; font-size: 16px; max-width: 30em; }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border-radius: 999px;
+  background: var(--amber); color: var(--ink); font-weight: 800; font-size: 17px; text-decoration: none;
+  box-shadow: 0 6px 18px rgba(227, 155, 45, .35); }
+.cta:active { transform: translateY(1px); }
+.note { margin: 12px 0 0; font-size: 13px; color: #c8b498; }
+.hero-shot { justify-self: center; width: min(78vw, 300px); }
+.phone { border-radius: 28px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.18), 0 24px 50px rgba(0,0,0,.28); background: var(--card); border: 6px solid #3b291c; }
+
+/* できること */
+section { padding: 64px 0 8px; }
+h2 { margin: 0 0 8px; font-size: clamp(23px, 5.4vw, 32px); line-height: 1.4; font-weight: 800; }
+.sub { margin: 0 0 30px; color: var(--muted); }
+.feat { display: grid; gap: 22px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+.feat:first-of-type { border-top: 0; }
+.feat .no { color: var(--amber-deep); font-weight: 800; font-size: 13px; letter-spacing: .1em; }
+.feat h3 { margin: 2px 0 8px; font-size: 21px; line-height: 1.45; }
+.feat p { margin: 0; color: #4a3626; }
+.feat .phone { width: min(70vw, 270px); justify-self: center; border-width: 5px; border-radius: 24px; }
+.say { display: inline-block; margin: 0 0 10px; padding: 8px 14px; border-radius: 14px 14px 14px 4px; background: var(--foam); border: 1px solid var(--line); font-weight: 700; }
+
+.more { display: grid; gap: 12px; margin-top: 10px; padding: 0; list-style: none; }
+.more li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.more b { display: block; font-size: 16px; }
+.more span { color: var(--muted); font-size: 14px; }
+
+/* はじめかた */
+.steps { counter-reset: s; display: grid; gap: 12px; padding: 0; list-style: none; margin: 0; }
+.steps li { counter-increment: s; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 16px 62px; }
+.steps li::before { content: counter(s); position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--ink); color: var(--foam); font-weight: 800; display: grid; place-items: center; }
+.steps b { display: block; }
+.steps span { color: var(--muted); font-size: 14px; }
+.start { display: grid; gap: 22px; align-items: center; }
+.qr-box { display: none; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+.qr-box .qr { width: 168px; margin: 0 auto; padding: 12px; background: var(--foam); border-radius: 12px; }
+.qr-box p { margin: 0; font-size: 14px; color: var(--muted); }
+.end { text-align: center; padding: 50px 0 10px; }
+
+.news { display: grid; gap: 12px; }
+.news-item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.news-item time { color: var(--amber-deep); font-size: 13px; font-weight: 700; }
+.news-item h3 { margin: 2px 0 6px; font-size: 17px; }
+.news-item ul { margin: 0; padding-left: 1.2em; color: #4a3626; font-size: 14px; }
+.news-item li { margin: 2px 0; }
+[hidden] { display: none !important; }
+.safe { margin-top: 26px; padding: 16px 18px; border-radius: 14px; background: #efe5d3; font-size: 14px; color: #4a3626; }
+footer { margin-top: 56px; padding: 26px 0 calc(30px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; }
+footer p { margin: 4px 0; }
+
+@media (min-width: 760px) {
+  .hero { grid-template-columns: 1.2fr .8fr; margin-top: 46px; }
+  .top { padding-bottom: 80px; }
+  .feat { grid-template-columns: 1fr 1fr; gap: 50px; padding: 40px 0; }
+  .feat:nth-of-type(even) .txt { order: 2; }
+  .more { grid-template-columns: 1fr 1fr 1fr; }
+  .start { grid-template-columns: 1fr 260px; gap: 40px; }
+  .qr-box { display: block; }
+}
+</style>
+<style>
+.top.slim { padding-bottom: 28px; }
+main h1 { margin: 40px 0 8px; font-size: 24px; color: var(--ink); line-height: 1.4; }
+main h2 { margin: 32px 0 6px; font-size: 17px; }
+main p, main li { color: #4a3626; font-size: 15px; }
+main ul { margin: 4px 0; padding-left: 1.2em; }
+main p { margin: 4px 0; }
+.small { font-size: 13px !important; color: var(--muted) !important; }
+.small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top slim">
+  <div class="wrap"><div class="bar"><a class="logo" href="../"><img src="../icons/icon-192.png" alt="" width="34" height="34">Pintfit</a></div></div>
+</header>
+<main class="wrap">
+  <h1>プライバシーポリシー</h1>
+  <p>Pintfit（お酒と健康の記録アプリ）で預かる情報と、その使い方です</p>
+
+  <h2>預かる情報</h2>
+  <ul>
+    <li>ログインに使うメールアドレス</li>
+    <li>自分で入れた記録（飲んだお酒・お店・翌朝の体調・体重・血圧・睡眠・休肝日の目標など）</li>
+    <li>Fitbit とつないだ人の睡眠時間（下の「Fitbit の睡眠」を見てください）</li>
+    <li>通知をオンにした人の、通知を送るための端末の情報</li>
+    <li>使われている機能の回数（よりよくするための集計で、記録の中身は含みません）</li>
+  </ul>
+
+  <h2>使い方</h2>
+  <ul>
+    <li>記録はアプリの中で、本人に見せるためだけに使います</li>
+    <li>記録を売ったり、広告に使ったりはしません</li>
+    <li>記録は本人だけが読み書きできるようにしてあります（公開を選んだティア表と、みんなの様子の人数・平均だけは、名前を出さずにほかの人にも見えます）</li>
+    <li>データは Supabase（データベースのサービス）に保存しています</li>
+    <li>話して入力を使ったときの声は、文字にするためだけに Groq に送り、どこにも残しません</li>
+  </ul>
+
+  <h2>Fitbit の睡眠</h2>
+  <ul>
+    <li>本人が「つなぐ」を押したときだけ、Google Health API から睡眠のデータを読みます（読むのは睡眠だけです）</li>
+    <li>眠っていた時間を、起きた日の体の記録に入れ、飲んだ次の朝の睡眠が短いときは、翌朝の体調の「寝不足」に使います</li>
+    <li>読み続けるための Google の鍵はサーバーに保存し、アプリからは誰も読めません</li>
+    <li>「やめる」を押すと、鍵を Google に返して消します（入れた睡眠の記録は残るので、いらなければ体の記録から消せます）</li>
+    <li>Google API から受け取ったデータの使い方は、<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API サービスのユーザーデータに関するポリシー</a>（限定使用の要件を含む）に従い、人に渡したり、広告や AI の学習に使ったりはしません</li>
+  </ul>
+
+  <h2>消すとき</h2>
+  <ul>
+    <li>アプリの設定の「アカウントを削除」を押すと、記録と Fitbit の鍵を含め、預かっている情報をすべて消します</li>
+  </ul>
+  <p class="small">2027年1月2日</p>
+</main>
+<footer><div class="wrap"><p>Pintfit</p></div></footer>
+</body>
+</html>
